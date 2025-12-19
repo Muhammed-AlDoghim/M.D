@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حاسبة المعدل التراكمي ( GPA )</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body>
+    <div class="background-shapes"></div>
+
+    <div class="container">
+        <header>
+            <div>
+                <h1 data-i18n="app_title">🎓 لوحة التحكم الأكاديمي</h1>
+            </div>
+            
+            <div class="header-actions">
+                <button id="lang-toggle" class="btn-icon" title="Change Language">
+                    <i class="fas fa-globe"></i>
+                </button>
+
+                <button id="theme-toggle" class="btn-icon" title="Dark Mode">
+                    <i class="fas fa-moon"></i>
+                </button>
+
+                <div>
+                    <select id="system-select">
+                        <option value="5" data-i18n="system_5">نظام 5.00</option>
+                        <option value="4" data-i18n="system_4">نظام 4.00</option>
+                    </select>
+                </div>
+            </div>
+        </header>
+
+        <div class="dashboard-card">
+            <div class="gpa-display">
+                <div class="gpa-circle">
+                    <span id="gpa-value">0.00</span>
+                    <small  class="g" data-i18n="gpa_label">المعدل التراكمي </small>
+                </div>
+                <div class="gpa-info">
+                    <div class="progress-container">
+                        <div class="progress-bar" style="width: 0%"></div>
+                    </div>
+                    <small style="color: var(--text-muted);"><span data-i18n="current_system">النظام الحالي:</span> <span id="system-display">5.00</span></small>
+                </div>
+            </div>
+        </div>
+
+        <div class="dashboard-card" style="position: relative; overflow: hidden;">
+            <div style="position: absolute; top:0; left:0; width:100%; height:5px; background: var(--secondary-gradient);"></div>
+            
+            <h4 style="margin-bottom: 20px; color: var(--text-color);" data-i18n="total_gpa_title">📊 حساب المعدل التراكمي الكلي</h4>
+            
+            <div class="inputs-row">
+                <div class="form-group">
+                    <label data-i18n="prev_gpa">معدلك السابق</label>
+                    <input type="number" id="prev-gpa" step="0.01">
+                </div>
+                <div class="form-group">
+                    <label data-i18n="prev_hours">الساعات المنجزة</label>
+                    <input type="number" id="prev-hours">
+                </div>
+            </div>
+        </div>
+
+        <div class="dashboard-card">
+            <h3 style="margin-bottom: 20px;" data-i18n="add_course_title">➕ إضافة مادة جديدة</h3>
+            <form id="course-form">
+                <div class="form-group">
+                    <input type="text" id="course-name" placeholder="اسم المادة ">
+                </div>
+                
+                <div class="inputs-row">
+                    <div class="form-group">
+                        <select id="course-hours">
+                            <option value="" disabled selected data-i18n="hours_placeholder">عدد الساعات</option>
+                            <option value="1" data-i18n="hour_1">1 ساعة</option>
+                            <option value="2" data-i18n="hour_2">2 ساعة</option>
+                            <option value="3" data-i18n="hour_3">3 ساعات</option>
+                            <option value="4" data-i18n="hour_4">4 ساعات</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <input type="number" id="course-grade">
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-primary" data-i18n="add_btn">إضافة المادة</button>
+            </form>
+        </div>
+
+        <div class="dashboard-card">
+            <div class="table-responsive">
+                <table class="courses-table">
+                    <thead>
+                        <tr>
+                            <th data-i18n="th_course">المادة</th>
+                            <th data-i18n="th_hours">الساعات</th>
+                            <th data-i18n="th_grade">الدرجة</th>
+                            <th style="text-align: center;" data-i18n="th_edit">التعديل</th>
+                            <th style="text-align: center;" data-i18n="th_delete">حذف</th>
+                        </tr>
+                    </thead>
+                    <tbody id="course-list"></tbody>
+                </table>
+            </div>
+            <div class="empty-state"><p data-i18n="empty_state">لا توجد مواد مضافة حالياً</p></div>
+        </div>
+        <footer class="app-footer">
+            <p data-i18n="follow_text" style="font-weight: bold; margin-bottom: 10px;">تواصل معي</p>
+            
+            <div class="social-links">
+                <a href="https://www.facebook.com/share/14U4PL6StZ4/" target="_blank" class="social-btn facebook">
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+                
+                <a href="https://www.instagram.com/mh.doghim?igsh=MTByNDJhczlqZ3hyZg==" target="_blank" class="social-btn instagram">
+                    <i class="fab fa-instagram"></i>
+                </a>
+            </div>
+
+            <p class="copyright">
+                Designed With By Engineer <span style="font-weight: 800; color: #fff;">Muhammed Al-Doghim</span>
+            </p>
+        </footer>
+    </div>
+
+    <script src="assets/js/app.js"></script>
+</body>
+
+</html>
